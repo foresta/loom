@@ -1,0 +1,214 @@
+# ─── Rust ────────────────────────────────────────────────────────────────────
+
+# Build artifacts
+target/
+**/*.rs.bk
+*.pdb
+
+# Cargo.lock は binary プロジェクトでは commit する慣習に従う
+# Loom は CLI binary なので Cargo.lock を commit する → ignore しない
+
+# ─── Editors & IDEs ──────────────────────────────────────────────────────────
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim
+*.swp
+*.swo
+*.swn
+*~
+
+# Emacs
+\#*\#
+.\#*
+.dir-locals.el
+
+# Helix
+.helix/
+
+# Zed
+.zed/
+
+# ─── OS ──────────────────────────────────────────────────────────────────────
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ─── Secrets & Environment ───────────────────────────────────────────────────
+
+.env
+.env.local
+.env.*.local
+.envrc
+
+# API keys, credentials
+*.key
+*.pem
+*.crt
+secrets.toml
+credentials.toml
+.anthropic_api_key
+
+# ─── Logs & Debugging ────────────────────────────────────────────────────────
+
+*.log
+logs/
+*.log.*
+
+# Crash reports
+crash.log
+core
+core.*
+
+# ─── Test & Coverage ─────────────────────────────────────────────────────────
+
+# Test output
+test-output/
+test-results/
+.test-cache/
+
+# Coverage
+coverage/
+*.profraw
+*.profdata
+tarpaulin-report.html
+tarpaulin-report.xml
+cobertura.xml
+lcov.info
+
+# Benchmark results
+criterion/
+benches/results/
+
+# ─── cargo-dist & Release ────────────────────────────────────────────────────
+
+dist/
+target/distrib/
+*.tar.gz
+*.tar.xz
+*.zip
+
+# ─── Documentation Build ─────────────────────────────────────────────────────
+
+# rustdoc
+target/doc/
+
+# mdbook (if used in the future)
+book/
+
+# ─── Temporary Files ─────────────────────────────────────────────────────────
+
+tmp/
+.tmp/
+*.tmp
+*.temp
+.cache/
+.history/
+
+# Backup files
+*.bak
+*.orig
+*.rej
+*.old
+
+# Patch files
+*.patch
+*.diff
+
+# ─── Claude Code Conventions ─────────────────────────────────────────────────
+
+# CLAUDE.local.md is per-user and gitignored by Anthropic's convention.
+# This applies to all directories in the repo.
+CLAUDE.local.md
+**/CLAUDE.local.md
+
+# ─── Loom Internal State ─────────────────────────────────────────────────────
+
+# Loom writes worktree-local state to .loom/ directories.
+# These should only appear inside worktrees (which are outside main repo),
+# but ignore globally as a safety net.
+.loom/
+**/.loom/
+
+# Loom cache directory (if anything is cached at repo root)
+.loom-cache/
+
+# Loom worktree base (if accidentally placed inside repo)
+loom-worktrees/
+
+# ─── Beads (Steve Yegge's task store) ────────────────────────────────────────
+
+# beads.db is per-project state, not committed
+beads.db
+beads.db-journal
+beads.db-shm
+beads.db-wal
+
+# ─── Private Documentation ───────────────────────────────────────────────────
+
+# Internal design notes, meta-context, working drafts that should NOT
+# be public. Keep these outside the repo (e.g. in ~/work/loom-meta/),
+# but ignore these path patterns as safety nets in case they're
+# accidentally created inside the repo.
+docs/private/
+docs/internal/
+docs/meta/
+docs/context/
+docs/_private/
+docs/_internal/
+docs/_meta/
+
+# Personal scratch
+scratch/
+notes-private/
+private/
+.private/
+
+# ─── Editor / Tool Caches ────────────────────────────────────────────────────
+
+# rust-analyzer
+.rust-analyzer/
+
+# clippy
+.clippy.toml.local
+
+# bacon (continuous testing)
+.bacon-locations
+
+# ─── Project-specific Ignores ────────────────────────────────────────────────
+
+# Local config overrides (per-developer settings)
+config.local.toml
+project.local.toml
+*.local.toml
+
+# Test fixtures that include sensitive data
+tests/fixtures/private/
+
+# Generated files from local dogfooding
+.loom-dogfood/
